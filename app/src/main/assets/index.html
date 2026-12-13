@@ -44,3 +44,15 @@ function searchGuide(){$('gr').textContent='No verified entry available for this
 function useGuide(){let v=Number($('gRatio').value);if(!Number.isFinite(v)||v<1)return;pickRatio('custom');$('customRatio').value=v;mixCalc();$('guide').close()}
 applyArt();applyTheme();sync();renderMixSizes();mixCalc();tab(false);
 </script></body></html>
+<script>
+const originalCanDepth = canDepth;
+canDepth = function(t) {
+  return t === 'gas' ? 'gas-can-3d.png' : originalCanDepth(t);
+};
+const originalDrum = drum;
+drum = function(t) {
+  return t === 'gas' && art.mode === 'depth' && art.finish !== 'worn'
+    ? 'gas-drum-3d.png' : originalDrum(t);
+};
+applyArt();
+</script>
