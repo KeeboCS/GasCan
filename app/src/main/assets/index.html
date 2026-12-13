@@ -56,3 +56,23 @@ drum = function(t) {
 };
 applyArt();
 </script>
+
+<script>
+const previousCanDepth = canDepth;
+canDepth = function(t) {
+  return t === 'diesel'
+    ? 'diesel-can-3d.png'
+    : previousCanDepth(t);
+};
+
+const previousDrum = drum;
+drum = function(t) {
+  return t === 'diesel' && art.mode === 'depth' && art.finish !== 'worn'
+    ? 'diesel-drum-3d.png'
+    : previousDrum(t);
+};
+
+applyArt();
+render();
+renderMixSizes();
+</script>
