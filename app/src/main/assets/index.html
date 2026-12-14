@@ -95,7 +95,7 @@ renderMixSizes();
 </script><style>#eqPickerSearch{display:none!important}#eqPickerList{margin-top:12px}</style><style>.eq-custom{margin:6px 0}</style><script>
 (function(){
 const oldCan=canDepth,oldDrum=drum;
-canDepth=function(t){return art.mode==='depth'&&art.finish==='worn'&&['gas','diesel','both'].includes(t)?(t==='gas'?'gas-can-3d.png':t+'-can-weathered-3d.png'):oldCan(t)};
+canDepth=function(t){return art.mode==='depth'&&art.finish==='worn'&&['gas','diesel','both'].includes(t)?t+'-can-weathered-3d.png':oldCan(t)};
 drum=function(t){return art.mode==='depth'&&art.finish==='worn'&&['gas','diesel'].includes(t)?t+'-drum-weathered-3d.png':oldDrum(t)};
 applyArt();render();renderMixSizes();
 })();
